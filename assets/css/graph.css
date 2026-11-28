@@ -337,18 +337,3 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
 .node--leaf.is-playing .disc{animation:tooth-dance .55s ease-in-out infinite alternate}
 @keyframes tooth-dance{from{transform:rotate(-12deg) scale(1.06)}to{transform:rotate(12deg) scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.node--leaf.is-playing .disc{animation:none}}
-
-/* «Примеры» у бесплатной диагностики: подпись — ниже кольца цифр (--lm задаёт graph.js) */
-.node--leaf[data-id="primery"] .lab{margin-top:var(--lm,0px)}
-/* цифры-ссылки на эфиры с диагностиками: маленькие, цифра — крупно, в тон золотому зубику */
-.node--leaf.is-num .disc{background:#fff3c4;border-color:#d9a400;border-width:1.5px}
-.node--leaf.is-num .in{font-size:calc(var(--r) * 1.05px);line-height:1;font-weight:800;color:#1b1b1b}
-.node--leaf.is-num:hover .disc{background:#ffe27a}
-/* окно «Примеры»: номера эфиров кружками */
-.modal .dg-nums{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
-.modal .dg-num{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;
-  background:#fff3c4;border:2px solid #d9a400;color:#1b1b1b;font-weight:800;font-size:19px;text-decoration:none}
-.modal .dg-num:hover{background:#ffe27a}
-/* свёрнутые цифры — золотые точки, не нажимаются (сначала раскрыть «Примеры») */
-.node--leaf.is-num.m-dot .disc{background:#ffc94d;border-color:#d9a400;border-width:1px}
-.node--leaf.is-num.m-dot{pointer-events:none}
