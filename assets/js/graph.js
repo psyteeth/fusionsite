@@ -48,6 +48,8 @@
     { id: 'clinic', parent: 'uslugi', label: 'Стоматологам', emoji: '🧑‍⚕️', detail: 'd-clinic' },
     { id: 'cons',   parent: 'uslugi', label: 'Первичная консультация', inner: '2 500 ₽', detail: 'd-cons' },
     { id: 'kungfu', parent: 'group', sub: true, at: [[9, 11], [1, 3]], label: 'Зубное\nкунг-фу', emoji: '🥋', detail: 'd-kungfu' },
+    // примеры бесплатных диагностик: кружок «Примеры» (окно с пояснением), вокруг него цветком — 9 цифр-ссылок на эфиры
+    { id: 'primery', parent: 'diag', sub: true, at: [[4, 8], [0, 1], [11, 11.75]], label: 'Примеры', emoji: '🎥', detail: 'd-primery' },
 
     { id: 'a1', parent: 'blog', label: 'Как с зубами, так и с людьми', detail: 'd-a1', img: '63343139-pexels-karolina-grab.jpg' },
     { id: 'a2', parent: 'blog', label: 'Нейрофизиология отношений', detail: 'd-a2', img: '33373232-robina-weermeijer-3K.jpg' },
@@ -87,6 +89,17 @@
   }
   // эфиры-продолжения — маленьким кружком рядом со своим эфиром
   LEAVES.push({ id: 'e1s', parent: 'e1', sub: true, at: [[1, 3], [9, 11]], label: 'Хорошие люди\nс плохими зубами', img: 'efir-c65099.jpg', detail: 'd-e1s' });   // t.me/psy_teeth/65099, Гульназ Казакова
+
+  // ссылки на эфиры с бесплатными диагностиками (пост-подборка: t.me/psy_teeth/56296); порядок — как в подборке
+  var DIAGS = [
+    'https://t.me/psy_teeth/56298', 'https://t.me/psy_teeth/56300', 'https://t.me/psy_teeth/56302',
+    'https://t.me/psy_teeth/58193', 'https://t.me/psy_teeth_official/439?comment=61521',
+    'https://t.me/psy_teeth_official/439?comment=62037', 'https://t.me/psy_teeth_official/439?comment=62542',
+    'https://t.me/psy_teeth/63242', 'https://t.me/psy_teeth_official/439?comment=64547'
+  ];
+  DIAGS.forEach(function (href, i) {
+    LEAVES.push({ id: 'dg' + (i + 1), parent: 'primery', num: true, label: 'Пример диагностики ' + (i + 1), inner: String(i + 1), href: href });
+  });
 
   // ---------- DOM ----------
   var stage = document.getElementById('stage');
@@ -156,7 +169,7 @@
       });
     } else {
       var ext = def.href && /^https?:/.test(def.href);
-      root = el(def.href ? 'a' : 'button', 'node node--leaf' + (def.sun ? ' is-sun' : '') + (def.img ? ' has-img' : '') + (def.placeholder ? ' is-ph' : ''));
+      root = el(def.href ? 'a' : 'button', 'node node--leaf' + (def.sun ? ' is-sun' : '') + (def.img ? ' has-img' : '') + (def.placeholder ? ' is-ph' : '') + (def.num ? ' is-num' : ''));
       if (def.href) { root.href = def.href; if (ext) { root.target = '_blank'; root.rel = 'noopener'; } }
       else root.type = 'button';
       root.setAttribute('aria-label', def.label.replace(/\n/g, ' '));
@@ -174,6 +187,10 @@
       if (def.detail) root.addEventListener('click', function () {
         // на главной золотой зубик не открывает окно, а играет мелодию (повторное нажатие — тише и стоп)
         if (def.sound && active === 'psy') { toggleSound(def, root); return; }
+        // «Примеры»: первое нажатие раскрывает цифры вокруг, второе — открывает окно
+        if (active === topHub(def) && childrenOf(def.id).length && openFlower !== def.id) {
+          openFlower = def.id; layout(); return;
+        }
         openDetail(def.detail);
       });
     }
@@ -215,6 +232,7 @@
 
   // ---------- Раскладка ----------
   var active = 'psy';
+  var openFlower = null;   // раскрытый «цветок» (Примеры): цифры крупные; иначе — маленькие точки
   var W = 0, H = 0, mobile = false;
 
   function set(id, x, y, r, op, mode, lab) {
@@ -222,6 +240,7 @@
   }
 
   function layout() {
+    if (openFlower && topHub(nodes[openFlower].def) !== active) openFlower = null;
     W = document.documentElement.clientWidth || window.innerWidth;
     mobile = W < 700;
     H = Math.max(window.innerHeight, mobile ? 560 : 620);
@@ -303,6 +322,8 @@
       if (!best) { var sa2 = h.a; best = [h.x + Math.cos(sa2) * off, h.y + Math.sin(sa2) * off]; }
       h.t = { x: best[0], y: best[1], r: sr };
       set(h.s.id, best[0], best[1], sr, 1, 'dot', '');
+      // третий уровень (цифры у «Примеров») на главной не показываем — прячем в «родителя»
+      childrenOf(h.s.id).forEach(function (g) { set(g.id, best[0], best[1], 0, 0, 'dot', ''); });
     });
     return H;
   }
@@ -409,7 +430,7 @@
       return { k: k, x: cx2 + Math.cos(a) * rx, y: cy2 + Math.sin(a) * ry,
                hw: Math.max(leafR, lw / 2 + 4), lh: nl * lineH + 6,
                // на телефоне над кружком с «внуком» (Зубное кунг-фу) держим место под него и его подпись
-               st: mobile && childrenOf(k.id).length ? leafR + 48 : 0 };
+               st: mobile && childrenOf(k.id).some(function (c) { return !childrenOf(c.id).length; }) ? leafR + 48 : 0 };
     });
     // 2) раздвигаем: кружки с подписями не налезают на центральный круг, на молекулу, друг на друга и не выходят за экран
     var molR = tr + sd + sr + 12, topMin = mobile ? 128 : 14, botMax = mobile ? 1e9 : H - 62, gap = 8;
@@ -460,24 +481,43 @@
       }
       childrenOf(k.id).forEach(function (s) {
         var sr = leafR * 0.5;   // сателлит сателлита — не больше половины своего «родителя»
+        // «цветок»: у кружка свои сателлиты (цифры у «Примеров») — маленькие, кольцом вокруг него;
+        // место ищем под всё кольцо, подпись — под кольцом
+        var petals = childrenOf(s.id), flower = petals.length > 0, bloom = flower && openFlower === s.id;
+        var rp = mobile ? 15 : 20, dr = bloom ? (mobile ? 9.5 : 13) : (mobile ? 3 : 3.5);
+        // радиус кольца — чтобы цифры не касались друг друга (просвет 3–4 px) и не налезали на центр
+        var rd = bloom ? Math.max(rp + dr + (mobile ? 3 : 5), petals.length * (2 * dr + (mobile ? 3 : 4)) / (2 * Math.PI)) : rp + 7;
+        if (flower) sr = rd + dr;
         // ставим с внешней стороны от «родителя» (дальше от центрального круга)
-        var d = leafR + sr + (mobile ? 30 : 40);
+        var d = leafR + sr + (flower ? (mobile ? 14 : 22) : (mobile ? 30 : 40));
         var sx = x + ux * d, sy = y + uy * d;
         var lim = mobile ? sr + 46 : sr + 70;
         // если подпись окажется сверху — ей тоже нужно место под краем экрана
-        var labH = (s.label || '').split('\n').length * 16;
+        var labH = (s.label || '').split('\n').length * 16 + (flower ? 10 : 0);   // у «цветка» подпись отодвинута от кольца
         function topMin(ty) { return sr + 24 + (ty < y - leafR * 0.4 ? labH : 0); }
         var labW = Math.max.apply(null, (s.label || '').split('\n').map(function (t) { return t.length; })) * charW;
         // кружок с подписью не задевает соседние сателлиты (с их подписями), молекулу, центральный круг и своего «родителя»
+        function sideOf(tx, ty) { return flower ? 'b' : subLab(tx, ty); }
+        function place(px, py, lab) {
+          if (!flower) { set(s.id, px, py, sr, 1, 'ring', lab); return; }
+          set(s.id, px, py, rp, 1, 'ring', lab);
+          nodes[s.id].el.style.setProperty('--lm', (lab === 'b' ? sr - rp : 0) + 'px');   // подпись — ниже кольца цифр
+          // цифры по кольцу по часовой; линия к «родителю» проходит ровно между двумя цифрами
+          var a0 = Math.atan2(y - py, x - px), slots = petals.length;
+          petals.forEach(function (g, i) {
+            var a = a0 + (i + 0.5) * 2 * Math.PI / slots;
+            set(g.id, px + Math.cos(a) * rd, py + Math.sin(a) * rd, dr, 1, bloom ? 'ring' : 'dot', '');
+          });
+        }
         function free(tx, ty, bare) {
-          var side = subLab(tx, ty), b;
+          var side = sideOf(tx, ty), b;
           if (bare) b = { l: tx - sr, r: tx + sr, t: ty - sr, b: ty + sr };
           else if (side === 't') b = { l: tx - labW / 2, r: tx + labW / 2, t: ty - sr - labH, b: ty + sr };
           else if (side === 'b') b = { l: tx - labW / 2, r: tx + labW / 2, t: ty - sr, b: ty + sr + labH };
           else b = { l: side === 'l' ? tx - sr - labW - 6 : tx - sr, r: side === 'l' ? tx + sr : tx + sr + labW + 6,
                      t: ty - Math.max(sr, labH / 2), b: ty + Math.max(sr, labH / 2) };
           function hit(A) { return Math.min(A.r, b.r) - Math.max(A.l, b.l) + 6 > 0 && Math.min(A.b, b.b) - Math.max(A.t, b.t) + 6 > 0; }
-          if (b.l < 4 || b.r > W - 4) return false;
+          if (b.l < 4 || b.r > W - 4 || b.b > botMax) return false;
           if (P.some(function (o) { return o !== p && hit(box(o)); })) return false;
           // подпись «на главную» над зубиком (место с запасом)
           if (hit({ l: mx - 60, r: mx + 60, t: my - molParts[0][2] - 26, b: my })) return false;
@@ -503,7 +543,7 @@
               sx = tx; sy = ty; found = true; bare = nolab;
             }
           }); });
-          if (found) { set(s.id, sx, sy, sr, 1, 'ring', bare ? '' : subLab(sx, sy)); return; }
+          if (found) { place(sx, sy, bare ? '' : sideOf(sx, sy)); return; }
         }
         if (sx < lim || sx > W - lim) {   // упёрлись в край экрана — ставим над «родителем»
           sx = Math.max(lim, Math.min(W - lim, x));
@@ -515,7 +555,7 @@
           if (sx < lim || sx > W - lim) sx = x - side * (leafR + sr + (mobile ? 30 : 46));
           sy = y - leafR * 0.3;
         }
-        set(s.id, sx, sy, sr, 1, 'ring', subLab(sx, sy));
+        place(sx, sy, sideOf(sx, sy));
       });
     });
     return stageH;
@@ -877,6 +917,18 @@
     var ttl = src.querySelector('h3'); stat('event', 'окно/' + id, ttl ? ttl.textContent : id);
     modal.classList.toggle('modal--wide', src.hasAttribute('data-wide'));
     modalBody.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeModal); });
+    // окно «Примеры»: кнопки 1–9 и «Наугад» — из списка DIAGS
+    modalBody.querySelectorAll('[data-diags]').forEach(function (box) {
+      DIAGS.forEach(function (href, i) {
+        var a = el('a', 'dg-num', String(i + 1));
+        a.href = href; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', 'Пример диагностики ' + (i + 1));
+        box.appendChild(a);
+      });
+    });
+    modalBody.querySelectorAll('[data-random]').forEach(function (a) {
+      a.addEventListener('click', function () { a.href = DIAGS[Math.floor(Math.random() * DIAGS.length)]; });
+    });
     if (modal.showModal) modal.showModal(); else modal.setAttribute('open', '');
   }
   function closeModal() { if (modal.close) modal.close(); else modal.removeAttribute('open'); }
