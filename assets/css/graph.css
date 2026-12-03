@@ -337,3 +337,13 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
 .node--leaf.is-playing .disc{animation:tooth-dance .55s ease-in-out infinite alternate}
 @keyframes tooth-dance{from{transform:rotate(-12deg) scale(1.06)}to{transform:rotate(12deg) scale(1.12)}}
 @media (prefers-reduced-motion:reduce){.node--leaf.is-playing .disc{animation:none}}
+
+/* «Задать вопрос» на компьютере: текст — от размера круга (cqw = 1% диаметра), список шире и крупнее,
+   заголовок не упирается в край */
+@media (min-width:700px){
+  .node--hub[data-id="vopros"].m-full .disc{container-type:size}
+  .node--hub[data-id="vopros"].m-full .v-full{padding:0 9cqw;gap:1.6cqw}
+  .node--hub[data-id="vopros"].m-full .v-full .h{font-size:8cqw;margin-bottom:.8cqw}
+  .node--hub[data-id="vopros"].m-full .v-full .d{font-size:4.25cqw;line-height:1.36}
+  .node--hub[data-id="vopros"].m-full .ask-list{max-width:none}
+}
