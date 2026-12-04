@@ -350,3 +350,5 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
 /* ссылки в пункте про Антона: Телеграм и почта */
 .ask-link{color:var(--accent);text-decoration:none;border-bottom:1px dotted currentColor;white-space:nowrap}
 .ask-link:hover{border-bottom-style:solid}
+/* почта — отдельной строкой, всегда по центру круга */
+.ask-mail{text-align:center;margin-top:.1em}

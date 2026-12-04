@@ -35,7 +35,8 @@
             '<li>о том, как всё устроено и как проходит работа, — в&nbsp;чате психостоматологии;</li>' +
             '<li>про запись и технические нюансы — администратору Марии;</li>' +
             '<li>разобрать, когда кто-то раздражает, или задать вопрос по концепции — боту;</li>' +
-            '<li>другие вопросы — Антону Казакову в&nbsp;Телеграм или на почту <a class="ask-link" href="mailto:psyteeth@gmail.com">psyteeth@gmail.com</a>.</li></ul>', roomy: true }
+            '<li>другие вопросы — Антону Казакову в&nbsp;Телеграм или на почту</li></ul>' +
+            '<div class="ask-mail"><a class="ask-link" href="mailto:psyteeth@gmail.com">psyteeth@gmail.com</a>.</div>', roomy: true }
   ];
   // угол, в который уходит «молекула», когда раздел в центре (sx, sy: -1 лево/верх, 1 право/низ)
   var CORNER = { blog: [-1, 1], efiry: [-1, -1], uslugi: [1, 1], vopros: [1, -1] };
