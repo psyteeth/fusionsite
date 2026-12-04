@@ -342,8 +342,8 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
    заголовок не упирается в край */
 @media (min-width:700px){
   .node--hub[data-id="vopros"].m-full .disc{container-type:size}
-  .node--hub[data-id="vopros"].m-full .v-full{padding:0 9cqw;gap:1.6cqw}
-  .node--hub[data-id="vopros"].m-full .v-full .h{font-size:8cqw;margin-bottom:.8cqw}
-  .node--hub[data-id="vopros"].m-full .v-full .d{font-size:4.25cqw;line-height:1.36}
+  .node--hub[data-id="vopros"].m-full .v-full{padding:0 9cqw 9cqw;gap:1.4cqw}
+  .node--hub[data-id="vopros"].m-full .v-full .h{font-size:7.8cqw;margin-bottom:.6cqw}
+  .node--hub[data-id="vopros"].m-full .v-full .d{font-size:4.1cqw;line-height:1.34}
   .node--hub[data-id="vopros"].m-full .ask-list{max-width:none}
 }
