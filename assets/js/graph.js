@@ -35,7 +35,8 @@
             '<li>о том, как всё устроено и как проходит работа, — в&nbsp;чате психостоматологии;</li>' +
             '<li>про запись и технические нюансы — администратору Марии;</li>' +
             '<li>разобрать, когда кто-то раздражает, или задать вопрос по концепции — боту;</li>' +
-            '<li>другие вопросы — Антону Казакову.</li></ul>', roomy: true }
+            '<li>другие вопросы — Антону Казакову.</li></ul>' +
+            '<a class="ask-mail" href="mailto:psyteeth@gmail.com">или на почту psyteeth@gmail.com</a>', roomy: true }
   ];
   // угол, в который уходит «молекула», когда раздел в центре (sx, sy: -1 лево/верх, 1 право/низ)
   var CORNER = { blog: [-1, 1], efiry: [-1, -1], uslugi: [1, 1], vopros: [1, -1] };
@@ -119,7 +120,12 @@
       var disc = el('div', 'disc');
       var full = el('div', 'v-full');
       full.appendChild(el('div', 'h', def.title));
-      if (def.desc) full.appendChild(el('div', 'd' + (def.draft ? ' draft' : ''), def.desc));
+      if (def.desc) {
+        var dd = el('div', 'd' + (def.draft ? ' draft' : ''), def.desc);
+        // ссылка внутри текста раздела (почта) не должна срабатывать как клик по кругу
+        dd.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function (ev) { ev.stopPropagation(); }); });
+        full.appendChild(dd);
+      }
       if (def.btn) {
         var b;
         if (def.btn.detail) {   // кнопка открывает окно с описанием
