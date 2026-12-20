@@ -688,8 +688,8 @@
   // Текст сверху и снизу повторяет форму круга (поплавки с вырезом по окружности); название и строка — ровно по центру.
   var PSYX = {
     quote: 'Ты\u00a0держишь мир в отношениях, помогаешь, терпишь и не показываешь, как тебе тяжело и больно… А зубы ноют, портятся и лечатся по кругу…',
-    about: 'Мы с 2020 года работаем с зубами через отношения. На диагностиках видно, как конкретный зуб откликается на конкретную историю в отношениях, где человек рассказывает о себе одно, а его зубы — другое…',
-    btn: 'И что в итоге…', detail: 'd-example',
+    about: 'Мы с 2020 года работаем с зубами через отношения. На диагностиках видно, как каждый зуб описывает проблемную коммуникацию, где человек не натренирован себя вести конструктивно.',
+    btn: 'Например, как Галина…', detail: 'd-example',
     // цифры и темы недели берутся с дашборда; это — запас, если он не ответил
     stats: 'https://psyteeth.github.io/schedule/data/stats.json',
     topics: 'https://psyteeth.github.io/schedule/data/topics.json'
@@ -831,7 +831,7 @@
       ['hMaxW', 'макс. ширина (доля)', 0.7, 1, 0.01], ['tickSize', 'размер строки', 10, 18, 0.5], ['gap', 'отступы до текстов', 0, 0.12, 0.005],
       ['Нижний текст', null],
       ['aSize', 'размер', 10, 22, 0.5], ['aEdge', 'отступ от края круга', 0, 60, 1], ['aShift', 'сдвиг вверх / вниз', -30, 30, 1],
-      ['Кнопка «И что в итоге…»', null],
+      ['Кнопка «Например, как Галина…»', null],
       ['btnSize', 'размер текста', 11, 20, 0.5], ['btnPadX', 'ширина (поля по бокам)', 4, 40, 1], ['btnPadY', 'высота (поля сверху/снизу)', 2, 20, 1],
       ['btnGap', 'отступ от текста', 0, 0.12, 0.005], ['btnMax', 'не ниже (доля круга)', 0.7, 0.97, 0.005],
       ['Общее', null], ['fit', 'автоподгонка (1 — вкл, 0 — выкл)', 0, 1, 1]
@@ -903,4 +903,21 @@
   order.forEach(function (n) { n.x = n.t.x; n.y = n.t.y; n.r = n.t.r; n.op = n.t.op; });
   requestAnimationFrame(frame);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layPsyx(); });
+
+  // «Заглянуть» в окне про Галину: экран плавно гаснет, потом переход в её метавселенную
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a.ex__go');
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+    ev.preventDefault();
+    var veil = document.createElement('div');
+    veil.className = 'go-veil';
+    // модалка — в top layer, поэтому завеса кладётся внутрь неё
+    (document.querySelector('#modal[open]') || document.body).appendChild(veil);
+    requestAnimationFrame(function () { veil.classList.add('on'); });
+    setTimeout(function () { location.href = a.href; }, 650);
+  });
+  // возврат кнопкой «назад» из кэша — убрать завесу
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('.go-veil').forEach(function (v) { v.remove(); });
+  });
 })();

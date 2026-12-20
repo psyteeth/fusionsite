@@ -318,7 +318,7 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
 .ex{display:block}
 .ex__img{display:block;width:100%;height:auto}
 .ex__b{padding:18px 20px 30px}
-.ex__lead{font-size:18px;font-weight:700;line-height:1.35;margin:0 40px 12px 0}
+.modal .ex__lead{font-size:18px;font-weight:700;line-height:1.35;margin:0 52px 12px 0}
 .ex__col{border-radius:12px;padding:10px 12px;margin-bottom:10px}
 .ex__col b{display:block;font-size:14px;margin-bottom:6px}
 .ex__col span{display:inline-block;margin:0 6px 6px 0;padding:3px 10px;border-radius:999px;color:#fff;font-size:14px;font-weight:700}
@@ -326,7 +326,11 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
 .ex__she{background:rgba(11,134,166,.08)} .ex__she span{background:#0b86a6}
 .ex__teeth{background:rgba(140,75,69,.08)} .ex__teeth span{background:#8c4b45}
 .ex__end{font-size:15px;line-height:1.5;color:#333;margin:6px 0 0}
-.ex__ok{display:block;margin:18px auto 6px;border:0;border-radius:999px;background:#1b1b1b;color:#fff;font:700 15px Arial,sans-serif;padding:11px 34px;cursor:pointer}
+.ex__ok{display:block;width:max-content;text-decoration:none;text-align:center;margin:18px auto 6px;border:0;border-radius:999px;background:#1b1b1b;color:#fff;font:700 15px Arial,sans-serif;padding:11px 34px;cursor:pointer}
+/* плавный уход в метавселенную Галины */
+.go-veil{position:fixed;inset:0;z-index:1000;background:#0e0e0e;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.go-veil.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.go-veil{transition:none}}
 @media (min-width:760px){
   .ex{display:grid;grid-template-columns:1.05fr 1fr}
   .ex__img{height:100%;object-fit:cover;object-position:42% 50%}
