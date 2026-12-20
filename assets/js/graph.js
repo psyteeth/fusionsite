@@ -916,6 +916,18 @@
     requestAnimationFrame(function () { veil.classList.add('on'); });
     setTimeout(function () { location.href = a.href; }, 650);
   });
+  // «чем живет эта чикуля» ↔ «…эта высокоблагостливая госпожа»: в открытом окне слова меняются каждые 3 с
+  setInterval(function () {
+    var w = document.querySelector('#modal[open] .ex__who');
+    if (!w) return;
+    w.classList.add('out');
+    setTimeout(function () {
+      var alt = w.getAttribute('data-alt');
+      w.setAttribute('data-alt', w.textContent);
+      w.textContent = alt;
+      w.classList.remove('out');
+    }, 300);
+  }, 3000);
   // возврат кнопкой «назад» из кэша — убрать завесу
   window.addEventListener('pageshow', function () {
     document.querySelectorAll('.go-veil').forEach(function (v) { v.remove(); });

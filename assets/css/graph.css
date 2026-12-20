@@ -327,6 +327,9 @@ body[data-active="focus"] .node--hub[data-id="psy"].m-full .disc::after{content:
 .ex__teeth{background:rgba(140,75,69,.08)} .ex__teeth span{background:#8c4b45}
 .ex__end{font-size:15px;line-height:1.5;color:#333;margin:6px 0 0}
 .ex__ok{display:block;width:max-content;text-decoration:none;text-align:center;margin:18px auto 6px;border:0;border-radius:999px;background:#1b1b1b;color:#fff;font:700 15px Arial,sans-serif;padding:11px 34px;cursor:pointer}
+/* меняющиеся слова про Галину */
+.ex__who{transition:opacity .3s ease}
+.ex__who.out{opacity:0}
 /* плавный уход в метавселенную Галины */
 .go-veil{position:fixed;inset:0;z-index:1000;background:#0e0e0e;opacity:0;pointer-events:none;transition:opacity .6s ease}
 .go-veil.on{opacity:1;pointer-events:auto}
