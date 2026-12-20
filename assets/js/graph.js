@@ -76,16 +76,17 @@
     { title: 'Зубы и чувства, которые за ними прячутся', img: 'efir-777.jpg' },
     { title: 'Стабилизатор или катализатор', img: 'efir-772.jpg' },
     { title: 'Расстройство', img: 'efir-767.jpg' },
-    { title: 'Очковтирательство', img: 'efir-732.jpg' },
     { title: 'Слова', img: 'efir-718.jpg' },
     { title: 'Я строю себя из других', img: 'efir-692.jpg' },
     { title: 'Запрет на победу', img: 'efir-689.jpg' }
   ];
-  for (var e = 1; e <= 9; e++) {
+  for (var e = 1; e <= 8; e++) {
     var ef = EFIRS[e - 1];
     if (ef) LEAVES.push({ id: 'e' + e, parent: 'efiry', label: ef.title, img: ef.img, detail: 'd-e' + e });
     else LEAVES.push({ id: 'e' + e, parent: 'efiry', label: 'Эфир ' + e, inner: '▶', detail: 'd-efir', placeholder: true });
   }
+  // девятый — «Старые эфиры»: тёмный кружок без картинки, в окне — эфиры, ушедшие с карты (блок #d-eold)
+  LEAVES.push({ id: 'eold', parent: 'efiry', label: 'Старые эфиры', dark: true, dot: '#2b3136', detail: 'd-eold' });
   // эфиры-продолжения — маленьким кружком рядом со своим эфиром
   LEAVES.push({ id: 'e1s', parent: 'e2', sub: true, at: [[1, 3], [9, 11]], label: 'Хорошие люди\nс плохими зубами', img: 'efir-c65099.jpg', detail: 'd-e1s' });   // t.me/psy_teeth/65099, Гульназ Казакова
 
@@ -162,7 +163,7 @@
       });
     } else {
       var ext = def.href && /^https?:/.test(def.href);
-      root = el(def.href ? 'a' : 'button', 'node node--leaf' + (def.sun ? ' is-sun' : '') + (def.img ? ' has-img' : '') + (def.placeholder ? ' is-ph' : ''));
+      root = el(def.href ? 'a' : 'button', 'node node--leaf' + (def.sun ? ' is-sun' : '') + (def.img ? ' has-img' : '') + (def.placeholder ? ' is-ph' : '') + (def.dark ? ' is-dark' : ''));
       if (def.href) { root.href = def.href; if (ext) { root.target = '_blank'; root.rel = 'noopener'; } }
       else root.type = 'button';
       root.setAttribute('aria-label', def.label.replace(/\n/g, ' '));
