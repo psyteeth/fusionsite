@@ -22,7 +22,8 @@
   // hub: разделы; leaf: сателлиты разделов; sub: сателлит сателлита
   var HUBS = [
     { id: 'psy', hash: '', title: 'Психостоматология №1', mini: '', icon: TOOTH, tap: true,
-      slogan: 'Верни себя настоящего' },   // раскрытый вид — блок PSYX ниже
+      slogan: 'Верни себя настоящего',
+      sloganNote: 'Психостоматология – это возможность узнать свое истинное «я» до обуславливания в хорошесть. Вспомнить себя настоящего, живого, неудобного.' },   // раскрытый вид — блок PSYX ниже
     { id: 'uslugi', hash: 'uslugi', title: 'Услуги', mini: '$',
       desc: 'Если тебя что-то беспокоит с зубами, деснами, прикусом, кривизной, просто приходи на бесплатную диагностику',
       btn: { text: 'Записаться', detail: 'd-diag' }, roomy: 0.3 },   // кнопка открывает окно бесплатной диагностики (запись там — через Марию)
@@ -110,6 +111,28 @@
     return n;
   }
 
+  // слоган в центральном круге: нажатие открывает баблик с пояснением; закрыть — ещё раз слоган, мимо или Esc
+  function addSlogan(def, root, full) {
+    var s = el('button', 'slogan', def.slogan), note = el('div', 'slogan-note', def.sloganNote);
+    s.type = 'button';
+    note.id = 'slogan-note';
+    note.setAttribute('role', 'status');
+    s.setAttribute('aria-controls', note.id);
+    function show(on) { root.classList.toggle('has-note', on); s.setAttribute('aria-expanded', on); }
+    show(false);
+    s.addEventListener('click', function (ev) { ev.stopPropagation(); show(!root.classList.contains('has-note')); });
+    s.addEventListener('keydown', function (ev) { if (ev.key !== 'Escape') ev.stopPropagation(); });
+    note.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    document.addEventListener('click', function (ev) {
+      if (!root.classList.contains('has-note') || s.contains(ev.target) || note.contains(ev.target)) return;
+      show(false);
+      if (root.contains(ev.target)) ev.stopPropagation();   // нажали на сам круг — только закрыть баблик, не раскрывать круг
+    }, true);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') show(false); });
+    full.appendChild(s);
+    root.appendChild(note);
+  }
+
   function addNode(def, kind) {
     var n = { def: def, kind: kind, id: def.id, x: 0, y: 0, r: 0, op: 0, t: null,
       phase: Math.random() * Math.PI * 2, amp: 0 };
@@ -148,7 +171,7 @@
         f.addEventListener('click', function (ev) { ev.stopPropagation(); });
         full.appendChild(f);
       }
-      if (def.slogan) full.appendChild(el('button', 'slogan', def.slogan)).type = 'button';
+      if (def.slogan) addSlogan(def, root, full);
       if (def.tap) full.appendChild(el('div', 'tap', ICON_TAP));
       disc.appendChild(full);
       disc.appendChild(el('div', 'v-mid', def.title));

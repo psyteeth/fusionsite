@@ -140,6 +140,18 @@ body[data-active="psy"] .node--hub[data-id="psy"] .v-full .d{display:none}
 body[data-active="psy"] .node--hub[data-id="psy"] .slogan{display:block;position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);
   border:0;background:none;padding:10px 8px;color:#fff;font:400 clamp(9.5px,4.7cqw,17px)/1.1 "Helvetica Neue",Arial,sans-serif;
   text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.slogan:hover,.slogan:focus-visible,.has-note .slogan{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+/* баблик над слоганом, хвостик показывает на него */
+.slogan-note{position:absolute;z-index:1;left:0;bottom:calc(var(--r) * .6px + 8px);width:min(320px,calc(100vw - 40px));box-sizing:border-box;
+  transform:translate(-50%,8px) scale(.96);transform-origin:50% 100%;opacity:0;visibility:hidden;
+  transition:opacity .22s ease,transform .22s ease,visibility .22s;
+  background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:18px;padding:14px 18px;
+  font-size:15px;line-height:1.45;text-align:center;cursor:default;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.slogan-note::after{content:"";position:absolute;left:50%;bottom:-8.5px;width:14px;height:14px;margin-left:-7px;background:#fff;
+  border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+body[data-active="psy"] .node--hub[data-id="psy"].has-note{z-index:10}
+body[data-active="psy"] .has-note .slogan-note{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.slogan-note{transition:none}}
 body[data-active="psy"] .node--hub[data-id="psy"] .tap{display:block;position:absolute;left:0;right:0;bottom:15%;
   margin:0 auto;width:clamp(28px,19cqw,46px);color:#fff}
 .tap svg{display:block;width:100%;height:auto;overflow:visible;transform:translateX(8%)} /* оптическая коррекция: указательный палец смещён влево в рисунке */
