@@ -21,7 +21,8 @@
   // ---------- Данные ----------
   // hub: разделы; leaf: сателлиты разделов; sub: сателлит сателлита
   var HUBS = [
-    { id: 'psy', hash: '', title: 'Психостоматология №1', mini: '', icon: TOOTH, tap: true },   // раскрытый вид — блок PSYX ниже
+    { id: 'psy', hash: '', title: 'Психостоматология №1', mini: '', icon: TOOTH, tap: true,
+      slogan: 'Верни себя настоящего' },   // раскрытый вид — блок PSYX ниже
     { id: 'uslugi', hash: 'uslugi', title: 'Услуги', mini: '$',
       desc: 'Если тебя что-то беспокоит с зубами, деснами, прикусом, кривизной, просто приходи на бесплатную диагностику',
       btn: { text: 'Записаться', detail: 'd-diag' }, roomy: 0.3 },   // кнопка открывает окно бесплатной диагностики (запись там — через Марию)
@@ -147,6 +148,7 @@
         f.addEventListener('click', function (ev) { ev.stopPropagation(); });
         full.appendChild(f);
       }
+      if (def.slogan) full.appendChild(el('button', 'slogan', def.slogan)).type = 'button';
       if (def.tap) full.appendChild(el('div', 'tap', ICON_TAP));
       disc.appendChild(full);
       disc.appendChild(el('div', 'v-mid', def.title));
