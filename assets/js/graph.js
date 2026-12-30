@@ -73,14 +73,14 @@
   // Эфиры: от свежего к старому. Обложка — превью видео из поста (assets/img/efir-<номер поста>.jpg),
   // текст в модалке — блок #d-e<N> в index.html (саммари + ссылка на пост). Пустые места — заглушки.
   var EFIRS = [
+    { title: 'Дорожная карта\nна 2027 год', img: 'efir-789.jpg' },
     { title: 'Спасти Галину', img: 'efir-787.jpg' },
     { title: 'Чем дышат клиенты\nПсихостоматологии №1', img: 'efir-780.jpg' },   // \n — перенос строки в подписи
     { title: 'Зубы и чувства, которые за ними прячутся', img: 'efir-777.jpg' },
     { title: 'Стабилизатор или катализатор', img: 'efir-772.jpg' },
     { title: 'Расстройство', img: 'efir-767.jpg' },
     { title: 'Слова', img: 'efir-718.jpg' },
-    { title: 'Я строю себя из других', img: 'efir-692.jpg' },
-    { title: 'Запрет на победу', img: 'efir-689.jpg' }
+    { title: 'Я строю себя из других', img: 'efir-692.jpg' }
   ];
   for (var e = 1; e <= 8; e++) {
     var ef = EFIRS[e - 1];
@@ -90,7 +90,7 @@
   // девятый — «Старые эфиры»: тёмный кружок без картинки, в окне — эфиры, ушедшие с карты (блок #d-eold)
   LEAVES.push({ id: 'eold', parent: 'efiry', label: 'Старые эфиры', dark: true, dot: '#2b3136', detail: 'd-eold' });
   // эфиры-продолжения — маленьким кружком рядом со своим эфиром
-  LEAVES.push({ id: 'e1s', parent: 'e2', sub: true, at: [[1, 3], [9, 11]], label: 'Хорошие люди\nс плохими зубами', img: 'efir-c65099.jpg', detail: 'd-e1s' });   // t.me/psy_teeth/65099, Гульназ Казакова
+  LEAVES.push({ id: 'e1s', parent: 'e3', sub: true, at: [[1, 3], [9, 11]], label: 'Хорошие люди\nс плохими зубами', img: 'efir-c65099.jpg', detail: 'd-e1s' });   // t.me/psy_teeth/65099, Гульназ Казакова
 
   // ---------- DOM ----------
   var stage = document.getElementById('stage');
